@@ -1,0 +1,181 @@
+/* GoMate Brand Colors - Matching Flutter App Theme */
+:root {
+  /* Primary Colors */
+  --gomate-primary-orange: #F7941D;
+  --gomate-darker-orange: #E67E22;
+  --gomate-accent-yellow: #FFB700;
+  
+  /* Text Colors */
+  --gomate-text-dark: #2D2D2D;
+  --gomate-text-light: #757575;
+  
+  /* Background */
+  --gomate-background: #FAFAFA;
+  
+  /* Bootstrap Overrides */
+  --bs-primary: var(--gomate-primary-orange);
+  --bs-primary-rgb: 247, 148, 29;
+  --bs-secondary: var(--gomate-darker-orange);
+  --bs-secondary-rgb: 230, 126, 34;
+  --bs-warning: var(--gomate-accent-yellow);
+  --bs-warning-rgb: 255, 183, 0;
+  --bs-body-color: var(--gomate-text-dark);
+  --bs-body-bg: var(--gomate-background);
+}
+
+/* Custom Button Styles */
+.btn-primary {
+  background-color: var(--gomate-primary-orange);
+  border-color: var(--gomate-primary-orange);
+  color: white;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--gomate-darker-orange);
+  border-color: var(--gomate-darker-orange);
+  color: white;
+}
+
+.btn-outline-primary {
+  color: var(--gomate-primary-orange);
+  border-color: var(--gomate-primary-orange);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--gomate-primary-orange);
+  border-color: var(--gomate-primary-orange);
+  color: white;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  background: linear-gradient(180deg, var(--gomate-darker-orange) 0%, var(--gomate-primary-orange) 100%) !important;
+}
+
+.nav-item.active {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  border-left-color: white !important;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Stat Card Icon Backgrounds */
+.bg-primary-light {
+  background-color: rgba(247, 148, 29, 0.1) !important;
+}
+
+.bg-success-light {
+  background-color: rgba(25, 135, 84, 0.1);
+}
+
+.bg-warning-light {
+  background-color: rgba(255, 183, 0, 0.1) !important;
+}
+
+.bg-danger-light {
+  background-color: rgba(220, 53, 69, 0.1);
+}
+
+.bg-info-light {
+  background-color: rgba(13, 202, 240, 0.1);
+}
+
+/* Icon Colors */
+.icon-wrapper i {
+  color: var(--gomate-primary-orange) !important;
+}
+
+.bg-primary-light .icon-wrapper i {
+  color: var(--gomate-primary-orange) !important;
+}
+
+.bg-warning-light .icon-wrapper i {
+  color: var(--gomate-accent-yellow) !important;
+}
+
+/* Text Colors */
+.text-primary {
+  color: var(--gomate-primary-orange) !important;
+}
+
+.text-muted {
+  color: var(--gomate-text-light) !important;
+}
+
+/* Badge Colors */
+.badge.bg-primary {
+  background-color: var(--gomate-primary-orange) !important;
+}
+
+/* Link Colors */
+a {
+  color: var(--gomate-primary-orange);
+}
+
+a:hover {
+  color: var(--gomate-darker-orange);
+}
+
+/* Form Controls */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--gomate-primary-orange);
+  box-shadow: 0 0 0 0.25rem rgba(247, 148, 29, 0.25);
+}
+
+/* Pagination */
+.page-item.active .page-link {
+  background-color: var(--gomate-primary-orange);
+  border-color: var(--gomate-primary-orange);
+}
+
+.page-link:hover {
+  color: var(--gomate-primary-orange);
+}
+
+/* Login Page */
+.login-container {
+  background: linear-gradient(135deg, var(--gomate-primary-orange) 0%, var(--gomate-darker-orange) 100%) !important;
+}
+
+/* Chart Colors */
+.apexcharts-menu-item:hover {
+  background-color: rgba(247, 148, 29, 0.1);
+}
+
+/* Table Hover */
+.table-hover > tbody > tr:hover {
+  background-color: rgba(247, 148, 29, 0.05);
+}
+
+/* Dropdown */
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: rgba(247, 148, 29, 0.1);
+  color: var(--gomate-text-dark);
+}
+
+/* Spinner */
+.spinner-border-primary {
+  color: var(--gomate-primary-orange);
+}
+
+/* Card Headers */
+.card-header {
+  border-bottom-color: rgba(247, 148, 29, 0.1);
+}
+
+/* Nav Tabs */
+.nav-tabs .nav-link.active {
+  color: var(--gomate-primary-orange);
+  border-bottom-color: var(--gomate-primary-orange);
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--gomate-primary-orange);
+}
+
