@@ -978,6 +978,89 @@ class Transaction {
   }
 }
 
+// Withdrawal Request Model
+class WithdrawalRequest {
+  final int id;
+  final int walletId;
+  final int userId;
+  final double amount;
+  final String status; // 'pending', 'approved', 'rejected', 'completed'
+  final int? adminId; // Admin who approved/rejected
+  final String? adminNotes;
+  final DateTime requestedAt;
+  final DateTime? processedAt;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final Wallet? wallet;
+  final User? user;
+  final User? admin;
+
+  WithdrawalRequest({
+    required this.id,
+    required this.walletId,
+    required this.userId,
+    required this.amount,
+    required this.status,
+    this.adminId,
+    this.adminNotes,
+    required this.requestedAt,
+    this.processedAt,
+    required this.createdAt,
+    required this.updatedAt,
+    this.wallet,
+    this.user,
+    this.admin,
+  });
+
+  factory WithdrawalRequest.fromJson(Map<String, dynamic> json) {
+    return WithdrawalRequest(
+      id: (json['id'] as num).toInt(),
+      walletId: (json['wallet_id'] as num).toInt(),
+      userId: (json['user_id'] as num).toInt(),
+      amount: (json['amount'] as num).toDouble(),
+      status: json['status'] as String,
+      adminId: json['admin_id'] != null ? (json['admin_id'] as num).toInt() : null,
+      adminNotes: json['admin_notes'] as String?,
+      requestedAt: DateTime.parse(json['requested_at'] as String),
+      processedAt: json['processed_at'] != null
+          ? DateTime.parse(json['processed_at'] as String)
+          : null,
+      createdAt: DateTime.parse(json['created_at'] as String),
+      updatedAt: DateTime.parse(json['updated_at'] as String),
+      wallet: json['wallet'] != null
+          ? Wallet.fromJson(json['wallet'] as Map<String, dynamic>)
+          : null,
+      user: json['user'] != null
+          ? User.fromJson(json['user'] as Map<String, dynamic>)
+          : null,
+      admin: json['admin'] != null
+          ? User.fromJson(json['admin'] as Map<String, dynamic>)
+          : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'wallet_id': walletId,
+      'user_id': userId,
+      'amount': amount,
+      'status': status,
+      'admin_id': adminId,
+      'admin_notes': adminNotes,
+      'requested_at': requestedAt.toIso8601String(),
+      'processed_at': processedAt?.toIso8601String(),
+      'created_at': createdAt.toIso8601String(),
+      'updated_at': updatedAt.toIso8601String(),
+    };
+  }
+
+  bool get isPending => status == 'pending';
+  bool get isApproved => status == 'approved';
+  bool get isRejected => status == 'rejected';
+  bool get isCompleted => status == 'completed';
+}
+
 // Service Fee Config Model
 class ServiceFeeConfig {
   final int id;

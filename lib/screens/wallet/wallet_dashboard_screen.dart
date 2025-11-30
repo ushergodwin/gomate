@@ -269,6 +269,24 @@ class _WalletDashboardScreenState extends State<WalletDashboardScreen> {
                     child: Row(
                       children: [
                         Expanded(
+                          child: ElevatedButton.icon(
+                            onPressed: () {
+                              context.push('/wallet/withdrawal-request');
+                            },
+                            icon: const Icon(Icons.money_off),
+                            label: const Text('Request Withdrawal'),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppTheme.primaryOrange,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
                           child: OutlinedButton.icon(
                             onPressed: () {
                               context.push('/wallet/pin-reset');

@@ -67,6 +67,12 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
+    path: '/withdrawal-requests',
+    name: 'WithdrawalRequests',
+    component: () => import('../pages/WithdrawalRequests/WithdrawalRequests.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
     path: '/settings',
     name: 'Settings',
     component: () => import('../pages/Settings/Settings.vue'),

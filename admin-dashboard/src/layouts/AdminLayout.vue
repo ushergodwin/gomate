@@ -98,6 +98,7 @@ const menuItems = [
   { path: '/trips', label: 'Trips', icon: 'fas fa-route' },
   { path: '/payments', label: 'Payments', icon: 'fas fa-money-bill-wave' },
   { path: '/wallets', label: 'Wallets', icon: 'fas fa-wallet' },
+  { path: '/withdrawal-requests', label: 'Withdrawals', icon: 'fas fa-money-check-alt' },
   { path: '/ratings', label: 'Ratings', icon: 'fas fa-star' },
   { path: '/settings', label: 'Settings', icon: 'fas fa-cog' }
 ]

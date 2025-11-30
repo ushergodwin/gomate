@@ -16,6 +16,7 @@ import 'package:gomate/screens/activity/activity_detail_screen.dart';
 import 'package:gomate/screens/activity/driver_activity_screen.dart';
 import 'package:gomate/screens/wallet/wallet_setup_screen.dart';
 import 'package:gomate/screens/wallet/wallet_dashboard_screen.dart';
+import 'package:gomate/screens/wallet/withdrawal_request_screen.dart';
 import 'package:gomate/screens/wallet/pin_reset_request_screen.dart';
 import 'package:gomate/screens/wallet/pin_reset_verify_screen.dart';
 import 'package:gomate/screens/wallet/pin_reset_set_pin_screen.dart';
@@ -293,6 +294,10 @@ class AppRouter {
       GoRoute(
         path: '/wallet/pin-reset/set-pin',
         builder: (context, state) => const PinResetSetPinScreen(),
+      ),
+      GoRoute(
+        path: '/wallet/withdrawal-request',
+        builder: (context, state) => const WithdrawalRequestScreen(),
       ),
       GoRoute(
         path: '/ratings/driver',
