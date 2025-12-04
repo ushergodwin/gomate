@@ -687,6 +687,7 @@ class WalletService {
       }
 
       // Check if driver wallet already has a transaction for this trip and payment
+      // Check for both credit transactions (driver receives) and payment transactions (passenger pays)
       final existingTransactions = await _walletRepository.getWalletTransactions(
         driverWallet.id,
         limit: 100,
@@ -694,8 +695,8 @@ class WalletService {
       
       final hasProcessedPayment = existingTransactions.any((tx) =>
         tx.tripId == tripId &&
-        tx.type == TransactionType.payment &&
-        tx.description.contains('Trip payment') &&
+        (tx.type == TransactionType.credit || tx.type == TransactionType.payment) &&
+        (tx.description.contains('Trip payment') || tx.description.contains('Trip payment received')) &&
         tx.createdAt.isAfter(payment.createdAt.subtract(const Duration(minutes: 1)))
       );
 

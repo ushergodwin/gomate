@@ -269,7 +269,7 @@ class _StartTripScreenState extends State<StartTripScreen> {
 
               Payment payment;
               if (existingPayment == null) {
-                // Create payment record with completed status for wallet payments
+                // Create payment record with pending status for wallet payments
                 // Note: We use a dummy phone number since wallet payments don't need it
                 payment = await _paymentRepository.createPayment(
                   tripId: trip.id,
@@ -277,24 +277,34 @@ class _StartTripScreenState extends State<StartTripScreen> {
                   phoneNumber: '0000000000', // Dummy for wallet payments
                   amount: tripAmount.toInt(),
                 );
-                
-                // Immediately mark as completed for wallet payments
-                await _paymentRepository.updatePaymentStatus(payment.id, 'completed');
               } else {
                 payment = existingPayment;
               }
 
-              // Process through centralized method if not already processed
-              if (payment.status == 'completed') {
-                await _walletService.processCompletedTripPayment(
-                  payment: payment,
-                  tripId: trip.id,
-                  driverId: trip.driverId,
-                  passengerId: pair.passengerId,
-                  paymentMethod: 'wallet',
-                  serviceFeeConfig: serviceFeeConfig,
-                );
-                debugPrint('Wallet payment processed via centralized method for passenger ${pair.passengerId}');
+              // Process through centralized method - CREDIT WALLETS FIRST
+              // Only mark payment as completed after wallets are successfully credited
+              if (payment.status != 'completed') {
+                try {
+                  await _walletService.processCompletedTripPayment(
+                    payment: payment,
+                    tripId: trip.id,
+                    driverId: trip.driverId,
+                    passengerId: pair.passengerId,
+                    paymentMethod: 'wallet',
+                    serviceFeeConfig: serviceFeeConfig,
+                  );
+                  
+                  // Only mark as completed after successful wallet crediting
+                  await _paymentRepository.updatePaymentStatus(payment.id, 'completed');
+                  debugPrint('Wallet payment processed via centralized method for passenger ${pair.passengerId}');
+                } catch (e) {
+                  debugPrint('ERROR: Failed to credit wallets for wallet payment ${payment.id}: $e');
+                  // Payment remains in pending status until wallet crediting succeeds
+                  // This allows for retry later
+                  rethrow;
+                }
+              } else {
+                debugPrint('Payment ${payment.id} already completed. Skipping wallet crediting.');
               }
             } catch (e) {
               debugPrint('Error processing wallet payment for pair ${pair.id}: $e');

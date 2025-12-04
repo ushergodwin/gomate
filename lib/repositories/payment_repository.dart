@@ -114,22 +114,16 @@ class PaymentRepository {
                 .eq('id', paymentId)
                 .single();
 
-            // Update payment status
-            await supabase.from('payment').update({
-              'status': 'completed',
-            }).eq('id', paymentId);
-
             final paymentType = paymentData['payment_type'] as String?;
             
             if (paymentType == 'wallet_topup' && paymentData['wallet_id'] != null) {
               // Handle wallet top-up - this will be handled by the callback
               // The callback will credit the wallet
+              // Update payment status after wallet is credited
+              await supabase.from('payment').update({
+                'status': 'completed',
+              }).eq('id', paymentId);
             } else if (paymentData['trip_id'] != null) {
-              // Update trip payment status for trip payments
-              await supabase.from('trip').update({
-                'payment_status': 'completed',
-              }).eq('id', paymentData['trip_id']);
-
               // Get full payment record and trip pair to determine payment method
               final fullPayment = await supabase
                   .from('payment')
@@ -154,10 +148,11 @@ class PaymentRepository {
                   
                   if (driverId != null) {
                     // Get service fee config
-                    final serviceFeeConfig = await _serviceFeeRepository.fetchServiceFeeConfig();
-                    
-                    // Process payment using centralized method
                     try {
+                      final serviceFeeConfig = await _serviceFeeRepository.fetchServiceFeeConfig();
+                      
+                      // Process payment using centralized method - CREDIT WALLETS FIRST
+                      // This must succeed before marking payment as completed
                       await _walletService.processCompletedTripPayment(
                         payment: payment,
                         tripId: payment.tripId!,
@@ -167,11 +162,45 @@ class PaymentRepository {
                         serviceFeeConfig: serviceFeeConfig,
                       );
                       debugPrint('Payment ${paymentId} processed successfully via centralized method');
+                      
+                      // Only update payment and trip status AFTER wallets are successfully credited
+                      await supabase.from('payment').update({
+                        'status': 'completed',
+                      }).eq('id', paymentId);
+                      
+                      await supabase.from('trip').update({
+                        'payment_status': 'completed',
+                      }).eq('id', paymentData['trip_id']);
+                      
                     } catch (e) {
-                      debugPrint('Error processing payment ${paymentId}: $e');
+                      debugPrint('ERROR: Failed to process payment ${paymentId} and credit wallets: $e');
+                      debugPrint('Stack trace: ${StackTrace.current}');
+                      // Payment status remains 'pending' until wallet crediting succeeds
+                      // This ensures we can retry the wallet crediting later if needed
+                      throw Exception('Failed to credit wallets for payment $paymentId: $e');
                     }
+                  } else {
+                    debugPrint('WARNING: Driver ID is null for payment ${paymentId}. Cannot process wallet crediting.');
+                    // Still mark payment as completed even if we can't credit wallets
+                    // (this is a data integrity issue that should be investigated)
+                    await supabase.from('payment').update({
+                      'status': 'completed',
+                    }).eq('id', paymentId);
                   }
+                } else {
+                  debugPrint('WARNING: Trip pair not found for payment ${paymentId} (trip_id: ${payment.tripId}, passenger_id: ${payment.passengerId}). Cannot process wallet crediting.');
+                  // Still mark payment as completed even if we can't credit wallets
+                  // (this is a data integrity issue that should be investigated)
+                  await supabase.from('payment').update({
+                    'status': 'completed',
+                  }).eq('id', paymentId);
                 }
+              } else {
+                debugPrint('WARNING: Payment ${paymentId} missing trip_id or passenger_id. Cannot process wallet crediting.');
+                // Still mark payment as completed even if we can't credit wallets
+                await supabase.from('payment').update({
+                  'status': 'completed',
+                }).eq('id', paymentId);
               }
 
               // Call callback if provided (for UI updates)
@@ -184,6 +213,11 @@ class PaymentRepository {
                   debugPrint('Error in payment completed callback: $e');
                 }
               }
+            } else {
+              // For non-trip payments, just update status
+              await supabase.from('payment').update({
+                'status': 'completed',
+              }).eq('id', paymentId);
             }
 
             timer.cancel();
